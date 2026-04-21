@@ -1,0 +1,4 @@
+/*
+  Netlify redirects — serve app_v2.html as root
+*/
+/  /app_v2.html  200

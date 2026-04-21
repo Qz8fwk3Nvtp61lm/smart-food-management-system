@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodBridge AI - Secure Access</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .login-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            width: 100vw;
+            position: relative;
+        }
+        
+        .login-card {
+            width: 450px;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            z-index: 10;
+        }
+        
+        /* Floating background orbs */
+        .orb-1, .orb-2 {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 1;
+        }
+        .orb-1 {
+            width: 300px;
+            height: 300px;
+            background: rgba(0, 255, 136, 0.4);
+            top: 10%;
+            left: 20%;
+        }
+        .orb-2 {
+            width: 350px;
+            height: 350px;
+            background: rgba(0, 225, 255, 0.3);
+            bottom: 15%;
+            right: 20%;
+        }
+
+        .login-content {
+            position: relative;
+            z-index: 1;
+        }
+        .login-content h1 {
+            font-size: 2.2rem;
+            margin-bottom: 5px;
+            font-weight: 800;
+        }
+        .login-content .highlight {
+            color: var(--accent-green);
+        }
+        .login-content p {
+            color: var(--text-muted);
+            margin-bottom: 35px;
+            font-size: 0.95rem;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+        .form-control {
+            width: 100%;
+            background: rgba(0,0,0,0.5);
+            border: 1px solid var(--glass-border);
+            padding: 16px 20px;
+            border-radius: 12px;
+            color: var(--text-main);
+            outline: none;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+        .form-control:focus {
+            border-color: var(--accent-green);
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.2);
+            background: rgba(0,0,0,0.7);
+        }
+        
+        .btn-login {
+            width: 100%;
+            padding: 16px;
+            font-size: 1.05rem;
+            margin-top: 15px;
+            border-radius: 12px;
+        }
+        
+        .login-footer {
+            margin-top: 25px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        .login-footer a {
+            color: var(--accent-green);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .login-footer a:hover {
+            text-decoration: underline;
+        }
+        
+        .auth-error {
+            color: #ff3366;
+            background: rgba(255, 51, 102, 0.1);
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ff3366;
+            margin-bottom: 20px;
+            font-size: 0.85rem;
+            display: none;
+        }
+        
+        {% if error %}
+        .auth-error {
+            display: block;
+        }
+        {% endif %}
+    </style>
+</head>
+<body>
+    <div class="orb-1"></div>
+    <div class="orb-2"></div>
+    
+    <div class="login-container">
+        <div class="login-card glass-panel fade-in">
+            <div class="login-content">
+                <div class="logo" style="margin: 0 auto 20px auto; width: 56px; height: 56px; border-radius: 14px;"></div>
+                <h1>FoodBridge<span class="highlight">AI</span></h1>
+                <p>Secure Corporate & NGO Gateway</p>
+                
+                {% if error %}
+                <div class="auth-error">
+                    {{ error }}
+                </div>
+                {% endif %}
+                
+                <form action="/auth" method="POST">
+                    <div class="form-group">
+                        <label>Business / Partner ID</label>
+                        <input type="text" name="username" class="form-control" placeholder="e.g. GRAND_HOTEL" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Secure Access Key</label>
+                        <input type="password" name="password" class="form-control" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-login">Authenticate ➔</button>
+                </form>
+                
+                <div class="login-footer">
+                    <p>New Partner? <a href="#">Apply for Node Access</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FoodBridge AI — STEM Basics</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060810;
+  --g:#00ff88;--bl:#00d4ff;--p:#9b5de5;--o:#ff9f1c;--r:#ff3366;--y:#ffd60a;
+  --t:#f0f2f8;--m:#6a7590;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--t);font-family:'Inter',sans-serif;overflow-x:hidden;}
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:linear-gradient(rgba(0,255,136,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,136,.02) 1px,transparent 1px);
+  background-size:56px 56px;pointer-events:none;z-index:0;
+}
+body::after{
+  content:'';position:fixed;inset:0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%,rgba(0,212,255,.07),transparent 60%),
+    radial-gradient(ellipse 50% 60% at 0% 100%,rgba(0,255,136,.06),transparent 55%),
+    radial-gradient(ellipse 50% 60% at 100% 100%,rgba(155,93,229,.06),transparent 55%);
+  pointer-events:none;z-index:0;
+}
+
+.page{position:relative;z-index:1;padding:56px 28px 80px;max-width:1080px;margin:0 auto;}
+
+/* ══ HERO ══ */
+.hero{text-align:center;margin-bottom:64px;}
+.hero-kicker{display:inline-flex;align-items:center;gap:8px;background:rgba(0,255,136,.08);border:1px solid rgba(0,255,136,.22);color:var(--g);padding:6px 18px;border-radius:30px;font-size:.72rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:22px;}
+.hero-kicker::before{content:'●';animation:blink 1.6s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.1;}}
+.hero h1{font-size:clamp(2.2rem,5vw,3.4rem);font-weight:900;line-height:1.1;margin-bottom:14px;}
+.hero h1 em{font-style:normal;background:linear-gradient(135deg,#00ff88,#00d4ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero p{color:var(--m);font-size:1.05rem;max-width:580px;margin:0 auto 32px;line-height:1.7;}
+.stat-strip{display:flex;gap:0;justify-content:center;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.07);max-width:700px;margin:0 auto;}
+.sc{flex:1;padding:20px 10px;text-align:center;background:rgba(0,0,0,.3);border-right:1px solid rgba(255,255,255,.05);}
+.sc:last-child{border:none;}
+.sv{font-size:1.7rem;font-weight:900;line-height:1;margin-bottom:4px;}
+.sl{font-size:.6rem;color:var(--m);letter-spacing:.5px;text-transform:uppercase;}
+
+/* ══ SECTION LABEL ══ */
+.sec-label{display:flex;align-items:center;gap:14px;margin-bottom:20px;}
+.sl-badge{padding:5px 16px;border-radius:20px;font-size:.7rem;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;white-space:nowrap;flex-shrink:0;}
+.sl-line{flex:1;height:1px;background:rgba(255,255,255,.06);}
+
+/* ══ THE PROBLEM SECTION ══ */
+.problem-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:48px;}
+.prob-card{border-radius:18px;padding:24px;text-align:center;border:1px solid rgba(255,255,255,.07);background:rgba(0,0,0,.3);transition:transform .2s;}
+.prob-card:hover{transform:translateY(-3px);}
+.prob-icon{font-size:2.5rem;margin-bottom:12px;}
+.prob-stat{font-size:2rem;font-weight:900;line-height:1;margin-bottom:6px;}
+.prob-title{font-size:.85rem;font-weight:700;margin-bottom:8px;}
+.prob-desc{font-size:.75rem;color:var(--m);line-height:1.6;}
+
+/* ══ HOW IT WORKS FLOW ══ */
+.flow-wrap{margin-bottom:48px;}
+.flow-steps{display:flex;flex-direction:column;gap:0;position:relative;}
+.flow-steps::before{content:'';position:absolute;left:28px;top:40px;bottom:40px;width:2px;background:linear-gradient(to bottom,var(--g),var(--bl),var(--p),var(--o));opacity:.4;}
+.fstep{display:flex;gap:18px;align-items:flex-start;padding:20px 0;position:relative;}
+.fstep-num{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;z-index:1;}
+.fstep-body{flex:1;padding-top:6px;}
+.fstep-title{font-size:.95rem;font-weight:800;margin-bottom:6px;}
+.fstep-desc{font-size:.78rem;color:var(--m);line-height:1.65;max-width:600px;}
+.fstep-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;}
+.chip{font-size:.65rem;padding:3px 10px;border-radius:8px;font-weight:700;}
+
+/* ══ WHO USES IT ══ */
+.roles-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:48px;}
+.role-card{border-radius:18px;padding:26px;border:1px solid rgba(255,255,255,.07);background:rgba(0,0,0,.28);transition:transform .2s;}
+.role-card:hover{transform:translateY(-3px);}
+.role-icon{font-size:2.4rem;margin-bottom:12px;}
+.role-name{font-size:1rem;font-weight:800;margin-bottom:10px;}
+.role-can{list-style:none;display:flex;flex-direction:column;gap:7px;}
+.role-can li{font-size:.75rem;color:var(--m);display:flex;align-items:center;gap:8px;line-height:1.4;}
+.role-can li::before{content:'→';font-weight:700;flex-shrink:0;}
+
+/* ══ STEM CARDS ══ */
+.stem-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:48px;}
+.stem-card{border-radius:18px;padding:26px;border:1px solid rgba(255,255,255,.07);background:rgba(0,0,0,.28);transition:transform .2s;}
+.stem-card:hover{transform:translateY(-3px);}
+.stem-letter{font-size:3rem;font-weight:900;line-height:1;margin-bottom:8px;}
+.stem-word{font-size:.85rem;font-weight:700;margin-bottom:14px;letter-spacing:.5px;text-transform:uppercase;}
+.stem-points{display:flex;flex-direction:column;gap:10px;}
+.sp{display:flex;gap:12px;align-items:flex-start;}
+.sp-icon{font-size:1.1rem;flex-shrink:0;margin-top:1px;}
+.sp-title{font-size:.8rem;font-weight:700;margin-bottom:2px;}
+.sp-desc{font-size:.72rem;color:var(--m);line-height:1.55;}
+
+/* ══ IMPACT SECTION ══ */
+.impact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:48px;}
+.impact-card{border-radius:18px;padding:22px;text-align:center;border:1px solid rgba(255,255,255,.07);background:rgba(0,0,0,.28);}
+.impact-sdg{font-size:2.2rem;font-weight:900;margin-bottom:6px;}
+.impact-title{font-size:.85rem;font-weight:700;margin-bottom:8px;}
+.impact-desc{font-size:.74rem;color:var(--m);line-height:1.6;}
+
+/* ══ KEY FEATURES ══ */
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:48px;}
+.feat-card{border-radius:14px;padding:20px;border:1px solid rgba(255,255,255,.07);background:rgba(0,0,0,.25);transition:transform .2s;}
+.feat-card:hover{transform:translateY(-2px);}
+.feat-icon{font-size:1.8rem;margin-bottom:10px;}
+.feat-title{font-size:.85rem;font-weight:700;margin-bottom:6px;}
+.feat-desc{font-size:.73rem;color:var(--m);line-height:1.6;}
+
+/* FOOTER */
+footer{text-align:center;color:var(--m);font-size:.78rem;padding-top:28px;border-top:1px solid rgba(255,255,255,.06);}
+
+@media(max-width:700px){
+  .problem-row,.roles-row,.impact-grid,.features-grid{grid-template-columns:1fr;}
+  .stem-grid{grid-template-columns:1fr;}
+  .stat-strip{flex-wrap:wrap;}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-kicker">🌿 FoodBridge AI</div>
+    <h1>The Basics You<br>Need to <em>Know</em></h1>
+    <p>What FoodBridge AI is, why it exists, how it works, who uses it — and the STEM ideas powering it all.</p>
+    <div class="stat-strip">
+      <div class="sc"><div class="sv" style="color:var(--g);">1,240</div><div class="sl">Meals rescued</div></div>
+      <div class="sc"><div class="sv" style="color:var(--bl);">850 kg</div><div class="sl">CO₂ prevented</div></div>
+      <div class="sc"><div class="sv" style="color:var(--o);">$4,250</div><div class="sl">Tax saved</div></div>
+      <div class="sc"><div class="sv" style="color:var(--p);">97%</div><div class="sl">ESG score</div></div>
+    </div>
+  </div>
+
+  <!-- ══ THE PROBLEM ══ -->
+  <div class="sec-label">
+    <div class="sl-badge" style="background:rgba(255,51,102,.1);border:1px solid rgba(255,51,102,.25);color:var(--r);">❗ The Problem</div>
+    <div class="sl-line"></div>
+  </div>
+  <div class="problem-row" style="margin-bottom:48px;">
+    <div class="prob-card" style="border-color:rgba(255,51,102,.2);">
+      <div class="prob-icon">🗑️</div>
+      <div class="prob-stat" style="color:var(--r);">1.3B</div>
+      <div class="prob-title">Tonnes Wasted Every Year</div>
+      <div class="prob-desc">One-third of all food produced globally is thrown away — most of it perfectly safe to eat.</div>
+    </div>
+    <div class="prob-card" style="border-color:rgba(255,159,28,.2);">
+      <div class="prob-icon">🏭</div>
+      <div class="prob-stat" style="color:var(--o);">10%</div>
+      <div class="prob-title">Of Global CO₂ Emissions</div>
+      <div class="prob-desc">Food rotting in landfill releases methane — a greenhouse gas 25 times worse than CO₂ for the climate.</div>
+    </div>
+    <div class="prob-card" style="border-color:rgba(0,255,136,.2);">
+      <div class="prob-icon">😔</div>
+      <div class="prob-stat" style="color:var(--g);">811M</div>
+      <div class="prob-title">People Are Hungry</div>
+      <div class="prob-desc">While food is being thrown away, hundreds of millions of people around the world don't have enough to eat.</div>
+    </div>
+  </div>
+
+  <!-- ══ HOW IT WORKS ══ -->
+  <div class="sec-label">
+    <div class="sl-badge" style="background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.25);color:var(--bl);">⚡ How It Works</div>
+    <div class="sl-line"></div>
+  </div>
+  <div class="flow-wrap">
+    <div class="flow-steps">
+
+      <div class="fstep">
+        <div class="fstep-num" style="background:rgba(0,255,136,.15);border:1px solid rgba(0,255,136,.3);">📸</div>
+        <div class="fstep-body">
+          <div class="fstep-title" style="color:var(--g);">Step 1 — Restaurant spots leftover food</div>
+          <div class="fstep-desc">At the end of a meal service, a restaurant has surplus food — cooked pasta, bread rolls, vegetable mix. Instead of throwing it away, they open FoodBridge AI on their phone or computer.</div>
+          <div class="fstep-chips">
+            <span class="chip" style="background:rgba(0,255,136,.1);color:var(--g);">Takes a photo</span>
+            <span class="chip" style="background:rgba(0,255,136,.1);color:var(--g);">Or fills a quick form</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="fstep">
+        <div class="fstep-num" style="background:rgba(0,212,255,.15);border:1px solid rgba(0,212,255,.3);">🧠</div>
+        <div class="fstep-body">
+          <div class="fstep-title" style="color:var(--bl);">Step 2 — AI identifies the food automatically</div>
+          <div class="fstep-desc">The app uses Artificial Intelligence (like the tech in Google Photos or Face ID) to look at the photo and tell you exactly what food it sees, how much there is in kilograms, and how confident it is. No manual typing needed.</div>
+          <div class="fstep-chips">
+            <span class="chip" style="background:rgba(0,212,255,.1);color:var(--bl);">"Cooked Pasta — 4.5 kg"</span>
+            <span class="chip" style="background:rgba(0,212,255,.1);color:var(--bl);">98% confidence</span>
+            <span class="chip" style="background:rgba(0,212,255,.1);color:var(--bl);">~15 meals estimated</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="fstep">
+        <div class="fstep-num" style="background:rgba(155,93,229,.15);border:1px solid rgba(155,93,229,.3);">🚗</div>
+        <div class="fstep-body">
+          <div class="fstep-title" style="color:var(--p);">Step 3 — A volunteer is matched and dispatched</div>
+          <div class="fstep-desc">The app instantly finds the best available volunteer in the area — someone whose normal route passes near the restaurant. They get a notification, accept in one tap, and head to the pickup. ETA is shown live.</div>
+          <div class="fstep-chips">
+            <span class="chip" style="background:rgba(155,93,229,.1);color:var(--p);">Sam dispatched</span>
+            <span class="chip" style="background:rgba(155,93,229,.1);color:var(--p);">ETA 4 minutes</span>
+            <span class="chip" style="background:rgba(155,93,229,.1);color:var(--p);">QR pickup confirmation</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="fstep">
+        <div class="fstep-num" style="background:rgba(0,255,136,.15);border:1px solid rgba(0,255,136,.3);">🤝</div>
+        <div class="fstep-body">
+          <div class="fstep-title" style="color:var(--g);">Step 4 — Food is delivered to an NGO</div>
+          <div class="fstep-desc">The volunteer delivers the food to the nearest NGO (charity shelter, community kitchen) that has capacity. The NGO scans a QR code to confirm receipt, and the delivery is logged permanently in the system.</div>
+          <div class="fstep-chips">
+            <span class="chip" style="background:rgba(0,255,136,.1);color:var(--g);">Hope Shelter receives food</span>
+            <span class="chip" style="background:rgba(0,255,136,.1);color:var(--g);">15 meals served</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="fstep">
+        <div class="fstep-num" style="background:rgba(255,159,28,.15);border:1px solid rgba(255,159,28,.3);">📊</div>
+        <div class="fstep-body">
+          <div class="fstep-title" style="color:var(--o);">Step 5 — Restaurant earns real rewards</div>
+          <div class="fstep-desc">Automatically: tax deductions are calculated (the government rewards food donation). CO₂ prevented is tracked. The restaurant's ESG (environmental) score goes up. They rise on the city leaderboard — visible to customers and investors.</div>
+          <div class="fstep-chips">
+            <span class="chip" style="background:rgba(255,159,28,.1);color:var(--o);">+$45 tax deduction</span>
+            <span class="chip" style="background:rgba(255,159,28,.1);color:var(--o);">+10.2 kg CO₂ saved</span>
+            <span class="chip" style="background:rgba(255,159,28,.1);color:var(--o);">ESG score rises</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══ WHO USES IT ══ -->
+  <div class="sec-label">
+    <div class="sl-badge" style="background:rgba(155,93,229,.1);border:1px solid rgba(155,93,229,.25);color:var(--p);">👤 Who Uses It</div>
+    <div class="sl-line"></div>
+  </div>
+  <div class="roles-row">
+    <div class="role-card" style="border-color:rgba(0,255,136,.2);">
+      <div class="role-icon">🏨</div>
+      <div class="role-name" style="color:var(--g);">Restaurant / Hotel</div>
+      <ul class="role-can">
+        <li>Photos surplus food → AI identifies it</li>
+        <li>Tracks all donations and their impact</li>
+        <li>Sees live tax savings grow in real-time</li>
+        <li>Posts discounted deals to avoid waste</li>
+        <li>Gets an ESG score to show customers</li>
+      </ul>
+    </div>
+    <div class="role-card" style="border-color:rgba(155,93,229,.2);">
+      <div class="role-icon">🤝</div>
+      <div class="role-name" style="color:var(--p);">NGO / Charity</div>
+      <ul class="role-can">
+        <li>Receives incoming food donation alerts</li>
+        <li>Marks available capacity so they're not overwhelmed</li>
+        <li>Confirms delivery with a QR scan</li>
+        <li>Tracks total meals received month-to-date</li>
+        <li>Connects with new restaurant partners</li>
+      </ul>
+    </div>
+    <div class="role-card" style="border-color:rgba(0,212,255,.2);">
+      <div class="role-icon">🚗</div>
+      <div class="role-name" style="color:var(--bl);">Volunteer</div>
+      <ul class="role-can">
+        <li>Gets AI-matched pickup notifications</li>
+        <li>Sees pickup and drop-off on a live map</li>
+        <li>Confirms collection with a QR scan</li>
+        <li>Earns recognition on the leaderboard</li>
+        <li>Tracks personal delivery history</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ══ KEY FEATURES ══ -->
+  <div class="sec-label">
+    <div class="sl-badge" style="background:rgba(0,255,136,.1);border:1px solid rgba(0,255,136,.25);color:var(--g);">🧩 Key Features</div>
+    <div class="sl-line"></div>
+  </div>
+  <div class="features-grid">
+    <div class="feat-card" style="border-color:rgba(0,212,255,.2);">
+      <div class="feat-icon">📸</div>
+      <div class="feat-title" style="color:var(--bl);">AI Food Scanner</div>
+      <div class="feat-desc">Point your camera at leftover food. AI names the items, estimates the weight, and counts how many meals it could make — instantly.</div>
+    </div>
+    <div class="feat-card" style="border-color:rgba(0,255,136,.2);">
+      <div class="feat-icon">🌍</div>
+      <div class="feat-title" style="color:var(--g);">Climate Forecasting</div>
+      <div class="feat-desc">Checks the weather and tells you how much food to prepare. Rainy day? Cook less bread. Hot sunny day? Expect more customers.</div>
+    </div>
+    <div class="feat-card" style="border-color:rgba(255,51,102,.2);">
+      <div class="feat-icon">🗑️</div>
+      <div class="feat-title" style="color:var(--r);">Smart Bin Monitor</div>
+      <div class="feat-desc">Bins with weight sensors detect if you're wasting more than usual. The app flags it and tells you which food type is the problem.</div>
+    </div>
+    <div class="feat-card" style="border-color:rgba(255,214,10,.2);">
+      <div class="feat-icon">⚡</div>
+      <div class="feat-title" style="color:var(--y);">Flash Deals</div>
+      <div class="feat-desc">Near closing time? List surplus food at 50–80% off. Customers claim it, you recover some revenue, and nothing goes in the bin.</div>
+    </div>
+    <div class="feat-card" style="border-color:rgba(255,159,28,.2);">
+      <div class="feat-icon">💰</div>
+      <div class="feat-title" style="color:var(--o);">Tax Deduction Tracker</div>
+      <div class="feat-desc">The government lets you deduct donated food from your taxes. FoodBridge AI calculates this automatically and generates a certificate for your accountant.</div>
+    </div>
+    <div class="feat-card" style="border-color:rgba(155,93,229,.2);">
+      <div class="feat-icon">⭐</div>
+      <div class="feat-title" style="color:var(--p);">ESG Score & City Rank</div>
+      <div class="feat-desc">Get a sustainability score you can show to investors, customers, and on your website. Compete with other restaurants on a city-wide leaderboard.</div>
+    </div>
+  </div>
+
+  <!-- ══ STEM BASICS ══ -->
+  <div class="sec-label">
+    <div class="sl-badge" style="background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.25);color:var(--bl);">📚 STEM Concepts Inside</div>
+    <div class="sl-line"></div>
+  </div>
+  <div class="stem-grid">
+
+    <div class="stem-card" style="border-color:rgba(0,255,136,.2);">
+      <div class="stem-letter" style="color:var(--g);">S</div>
+      <div class="stem-word" style="color:var(--g);">Science</div>
+      <div class="stem-points">
+        <div class="sp">
+          <div class="sp-icon">🌡️</div>
+          <div><div class="sp-title">Climate Science</div><div class="sp-desc">Weather affects how much food a restaurant needs. The app uses real meteorology data to predict demand so less food is made — and wasted.</div></div>
+        </div>
+        <div class="sp">
+          <div class="sp-icon">♻️</div>
+          <div><div class="sp-title">Environmental Chemistry</div><div class="sp-desc">Food in landfill produces methane — a gas that heats the planet. Rescuing food stops this chemical process. Every 1 meal saved = 0.68 kg less CO₂ in the air.</div></div>
+        </div>
+        <div class="sp">
+          <div class="sp-icon">🧬</div>
+          <div><div class="sp-title">Food Safety Science</div><div class="sp-desc">The Smart Fridge maintains 3.8°C — the scientifically safe temperature for cooked food storage. Time limits keep everything safe for the people eating it.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stem-card" style="border-color:rgba(0,212,255,.2);">
+      <div class="stem-letter" style="color:var(--bl);">T</div>
+      <div class="stem-word" style="color:var(--bl);">Technology</div>
+      <div class="stem-points">
+        <div class="sp">
+          <div class="sp-icon">🧠</div>
+          <div><div class="sp-title">Artificial Intelligence</div><div class="sp-desc">The food scanner uses a type of AI called Computer Vision — the same technology used in self-driving cars and medical imaging — to identify food from a photo.</div></div>
+        </div>
+        <div class="sp">
+          <div class="sp-icon">📱</div>
+          <div><div class="sp-title">Progressive Web App (PWA)</div><div class="sp-desc">FoodBridge AI works like a normal app on your phone — you can install it, use it offline, and get notifications — but it's actually just a website. No app store needed.</div></div>
+        </div>
+        <div class="sp">
+          <div class="sp-icon">📡</div>
+          <div><div class="sp-title">IoT (Internet of Things)</div><div class="sp-desc">Smart bins have tiny weight sensors connected to the internet. They send live data to the app, just like a smartwatch sends your heart rate to your phone.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stem-card" style="border-color:rgba(155,93,229,.2);">
+      <div class="stem-letter" style="color:var(--p);">E</div>
+      <div class="stem-word" style="color:var(--p);">Engineering</div>
+      <div class="stem-points">
+        <div class="sp">
+          <div class="sp-icon">🏗️</div>
+          <div><div class="sp-title">System Design</div><div class="sp-desc">The app is built in layers — like floors of a building. Each layer does one job: one for showing the screen, one for storing data, one for talking to the internet.</div></div>
+        </div>
+        <div class="sp">
+          <div class="sp-icon">🔄</div>
+          <div><div class="sp-title">Offline Engineering</div><div class="sp-desc">A Service Worker (a background helper) saves a copy of the app on your device. If your internet cuts out, the app still works — just like a cached map on Google Maps.</div></div>
+        </div>
+        <div class="sp">
+          <div class="sp-icon">🌐</div>
+          <div><div class="sp-title">API Design</div><div class="sp-desc">The app and the server talk to each other using an API — a set of agreed rules for passing information back and forth, like a waiter taking orders between a kitchen and a diner.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stem-card" style="border-color:rgba(255,159,28,.2);">
+      <div class="stem-letter" style="color:var(--o);">M</div>
+      <div class="stem-word" style="color:var(--o);">Mathematics</div>
+      <div class="stem-points">
+        <div class="sp">
+          <div class="sp-icon">🌍</div>
+          <div><div class="sp-title">Carbon Maths</div><div class="sp-desc">Every meal rescued = 0.68 kg CO₂ not emitted. This comes from the FAO's scientific measurement of the average greenhouse gas produced per meal of food wasted in landfill.</div></div>
+        </div>
+        <div class="sp">
+          <div class="sp-icon">💰</div>
+          <div><div class="sp-title">Tax Calculation</div><div class="sp-desc">The app uses a tiered formula — the more meals you donate, the higher your tax deduction rate (15% → 50%). More meals = bigger financial reward, incentivising continued donations.</div></div>
+        </div>
+        <div class="sp">
+          <div class="sp-icon">📊</div>
+          <div><div class="sp-title">Impact Scoring</div><div class="sp-desc">The ESG score is a weighted average: Environmental impact counts 40%, Social impact 40%, Governance 20%. Just like calculating a final grade across different subjects.</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══ IMPACT ══ -->
+  <div class="sec-label">
+    <div class="sl-badge" style="background:rgba(255,214,10,.1);border:1px solid rgba(255,214,10,.25);color:var(--y);">🌱 Why It Matters — UN Goals</div>
+    <div class="sl-line"></div>
+  </div>
+  <div class="impact-grid">
+    <div class="impact-card" style="border-color:rgba(0,255,136,.2);">
+      <div class="impact-sdg" style="color:var(--g);">SDG 2</div>
+      <div class="impact-title" style="color:var(--g);">Zero Hunger</div>
+      <div class="impact-desc">Every rescued meal goes directly to a person who needs it — through shelters and community kitchens in the NGO network.</div>
+    </div>
+    <div class="impact-card" style="border-color:rgba(0,212,255,.2);">
+      <div class="impact-sdg" style="color:var(--bl);">SDG 13</div>
+      <div class="impact-title" style="color:var(--bl);">Climate Action</div>
+      <div class="impact-desc">Stopping food from going to landfill prevents methane emissions — one of the most impactful things we can do for the climate.</div>
+    </div>
+    <div class="impact-card" style="border-color:rgba(155,93,229,.2);">
+      <div class="impact-sdg" style="color:var(--p);">SDG 17</div>
+      <div class="impact-title" style="color:var(--p);">Partnerships</div>
+      <div class="impact-desc">Restaurants, NGOs, and volunteers all working together on one platform — a model for how technology can unite communities around shared goals.</div>
+    </div>
+  </div>
+
+  <footer>
+    🌿 FoodBridge AI &nbsp;·&nbsp; The Basics You Need to Know &nbsp;·&nbsp; March 2026
+  </footer>
+
+</div>
+</body>
+</html>
